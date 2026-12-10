@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+
+.streamlit/secrets.toml
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+*.wav
+*.mp3
+*.log
+.DS_Store
