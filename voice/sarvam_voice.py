@@ -1,4 +1,4 @@
-
+import io
 import base64
 from sarvamai import SarvamAI
 
@@ -12,15 +12,39 @@ if SARVAM_API_KEY:
     )
 
 
+# def speech_to_text(audio_file):
+
+#     if sarvam is None:
+#         raise ValueError("Sarvam API key is missing.")
+
+#     audio_file.seek(0)
+
+#     result = sarvam.speech_to_text.transcribe(
+#         file=audio_file,
+#         model="saaras:v4",
+#         mode="transcribe"
+#     )
+
+#     return result.transcript
+
 def speech_to_text(audio_file):
 
     if sarvam is None:
         raise ValueError("Sarvam API key is missing.")
 
-    audio_file.seek(0)
+    # Read original audio bytes
+    audio_bytes = audio_file.getvalue()
 
+    if not audio_bytes:
+        raise ValueError("Audio recording is empty.")
+
+    # Create a new file-like object with WAV filename
+    audio_buffer = io.BytesIO(audio_bytes)
+    audio_buffer.name = "recording.wav"
+
+    # Send audio to Sarvam
     result = sarvam.speech_to_text.transcribe(
-        file=audio_file,
+        file=audio_buffer,
         model="saaras:v4",
         mode="transcribe"
     )
