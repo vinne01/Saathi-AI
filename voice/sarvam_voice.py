@@ -1,5 +1,6 @@
 import io
 import base64
+import requests
 from sarvamai import SarvamAI
 
 from config import SARVAM_API_KEY
@@ -27,29 +28,56 @@ if SARVAM_API_KEY:
 
 #     return result.transcript
 
+
 def speech_to_text(audio_file):
 
-    if sarvam is None:
+    if not SARVAM_API_KEY:
         raise ValueError("Sarvam API key is missing.")
 
-    # Read original audio bytes
     audio_bytes = audio_file.getvalue()
 
     if not audio_bytes:
         raise ValueError("Audio recording is empty.")
 
-    # Create a new file-like object with WAV filename
-    audio_buffer = io.BytesIO(audio_bytes)
-    audio_buffer.name = "recording.wav"
+    print("Original audio type:", audio_file.type)
+    print("Original audio name:", audio_file.name)
+    print("Audio size:", len(audio_bytes))
 
-    # Send audio to Sarvam
-    result = sarvam.speech_to_text.transcribe(
-        file=audio_buffer,
-        model="saaras:v4",
-        mode="transcribe"
+    headers = {
+        "api-subscription-key": SARVAM_API_KEY
+    }
+
+    files = {
+        "file": (
+            "recording.wav",
+            audio_bytes,
+            "audio/wav"
+        )
+    }
+
+    data = {
+        "model": "saaras:v4",
+        "mode": "transcribe"
+    }
+
+    response = requests.post(
+        "https://api.sarvam.ai/speech-to-text",
+        headers=headers,
+        files=files,
+        data=data,
+        timeout=60
     )
 
-    return result.transcript
+    if response.status_code != 200:
+        raise RuntimeError(
+            f"Sarvam STT Error {response.status_code}: "
+            f"{response.text}"
+        )
+
+    result = response.json()
+
+    return result.get("transcript", "")
+
 
 
 def text_to_speech(text, language="Hinglish"):
