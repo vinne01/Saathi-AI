@@ -717,10 +717,28 @@ if audio_file:
 
         except Exception as e:
             st.error(f"Voice recognition error: {e}")
-            st.markdown("""
-<div class="saathi-footer">
-    Made with 💜 by <span>Vinay</span>
-    <br>
-    <small>Saathi AI © 2026 | Your AI Companion</small>
+            # ================= FOOTER =================
+
+st.markdown("---")
+
+st.markdown("""
+<div style="
+    text-align: center;
+    padding: 25px 10px;
+    margin-top: 30px;
+    color: #b9a5d6;
+    font-size: 14px;
+">
+    <div style="font-size: 16px;">
+        Made with 💜 by
+        <span style="color: #d8a4ff; font-weight: bold;">
+            Vinay
+        </span>
+    </div>
+    <div style="margin-top: 8px; font-size: 12px;">
+        Saathi AI © 2026 | Your AI Companion
+    </div>
 </div>
 """, unsafe_allow_html=True)
+            
+           
